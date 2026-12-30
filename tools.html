@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BIA — инструменты для SketchUp</title>
+<meta name="claude:search" content="Раздел сайта BIA с плагинами для SketchUp: большой обзорный ролик, карточки инструментов с анимацией при наведении и отдельная страница о каждом.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Плагины BIA для SketchUp: окна и витражи, фасады, дороги, благоустройство, уровни и связи.">
+<style>
+@font-face{font-family:'Onest';font-weight:300;font-display:swap;src:url(assets/tools/fonts/onest-latin-300-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Onest';font-weight:300;font-display:swap;src:url(assets/tools/fonts/onest-cyrillic-300-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(assets/tools/fonts/onest-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Onest';font-weight:400;font-display:swap;src:url(assets/tools/fonts/onest-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:500;font-display:swap;src:url(assets/tools/fonts/onest-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Onest';font-weight:500;font-display:swap;src:url(assets/tools/fonts/onest-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(assets/tools/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(assets/tools/fonts/jetbrains-mono-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(assets/tools/fonts/caveat-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(assets/tools/fonts/caveat-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#0A0A0A;scroll-behavior:auto}
+body{background:#0A0A0A;color:#EFEEE9;font-family:Onest,system-ui,sans-serif;padding:0 clamp(16px,3.2vw,40px);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,video:focus-visible{outline:2px solid #E9B872;outline-offset:3px}
+[hidden]{display:none!important}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#9A9994}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+header nav{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.28);font-size:13px;gap:6px}
+.btn:hover{border-color:#EFEEE9}
+.btn[aria-current]{background:#EFEEE9;border-color:#EFEEE9;color:#0A0A0A}
+.btn.solid{background:#EFEEE9;border-color:#EFEEE9;color:#0A0A0A;min-height:48px;padding:0 22px;font-size:14px}
+.right{margin-left:auto}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:clamp(20px,2.4vw,34px) 0 clamp(16px,1.6vw,24px)}
+h1{font-weight:300;font-size:clamp(40px,5vw,72px);line-height:.98;letter-spacing:-.03em}
+.hero p{margin-top:10px;max-width:760px;font-size:clamp(16px,1.4vw,20px);line-height:1.45;color:#C9C8C2}
+.screen{border:1px solid rgba(255,255,255,.28);background:#000;aspect-ratio:16/9;width:100%}
+.screen.anim{max-height:68vh}
+.screen video,.screen canvas{display:block;width:100%;height:100%;object-fit:contain}
+h2{font-weight:300;font-size:clamp(28px,3vw,42px);letter-spacing:-.02em}
+.block{padding:clamp(40px,5vw,72px) 0;border-top:1px solid rgba(255,255,255,.28)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:44px 20px;margin-top:28px}
+.card{display:flex;flex-direction:column;gap:10px}
+.thumb{position:relative;aspect-ratio:1104/814;border:1px solid rgba(255,255,255,.28);overflow:hidden;transition:border-color .25s}
+.thumb svg{position:absolute;left:15%;top:18%;width:70%;height:64%;transition:opacity .35s,transform .5s}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}
+.card:hover .thumb,.card:focus-visible .thumb,.card.live .thumb{border-color:#EFEEE9}
+.card:hover canvas,.card:focus-visible canvas,.card.live canvas{opacity:1}
+.card:hover svg,.card:focus-visible svg,.card.live svg{opacity:0;transform:scale(1.04)}
+.card h3{font-weight:400;font-size:24px}
+.card p{font-size:15px;line-height:1.45;color:#C9C8C2}
+.more{margin-top:auto;font-size:13px;color:#9A9994}
+.card:hover .more{color:#EFEEE9}
+.launcher{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(255,255,255,.28);padding:clamp(20px,3vw,40px)}
+.launcher p{max-width:540px;margin-top:8px;font-size:16px;line-height:1.5;color:#C9C8C2}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:40px 0 48px}
+.back{margin:28px 0 24px}
+.lead{margin:16px 0 28px;max-width:760px;font-size:clamp(17px,1.7vw,22px);line-height:1.45;color:#C9C8C2}
+.cap{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px}
+.steps li{border-top:1px solid #EFEEE9;padding-top:14px;font-size:16px;line-height:1.45}
+.steps b{display:block;margin-bottom:10px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 20px;margin-top:28px}
+.cols h3{font-weight:400;font-size:20px;margin-bottom:12px}
+.cols ul{list-style:none}
+.cols li{padding:10px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px;line-height:1.4;color:#C9C8C2}
+.big{margin-top:20px;max-width:900px;font-weight:300;font-size:clamp(22px,2.6vw,34px);line-height:1.3}
+.note{margin-top:28px;max-width:720px;font-size:14px;line-height:1.5;color:#9A9994}
+.facts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:0 0 40px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <a href="/" aria-label="BIA, на главную">
+    <svg width="86" height="33" viewBox="229.5 175.5 698 267.5" fill="#EFEEE9"><path d="M229.5 175.5H344A76 76 0 0 1 406.5 293A76 76 0 0 1 380 440.5H343V365A18.5 18.5 0 0 0 306 365V440.5H229.5V289H305.5A18.5 18.5 0 0 0 305.5 252H229.5Z"></path><rect x="497" y="175.5" width="114" height="265"></rect><path d="M660 176H927.5V443H826.5V275.5H660Z"></path><circle cx="739.5" cy="366" r="75.5"></circle></svg>
+  </a>
+  <nav aria-label="Разделы">
+    <a class="btn" href="/">Проекты</a>
+    <a class="btn" href="#top" aria-current="page">Инструменты <span>10</span></a>
+  </nav>
+  <a class="btn right" href="mailto:bia.bezhenar@ya.ru">Написать →</a>
+</header>
+
+<main id="list">
+  <section class="hero">
+    <div>
+      <div class="mono">Плагины для SketchUp / Санкт-Петербург</div>
+      <h1>Инструменты</h1>
+      <p>Делаю не только здания, но и то, чем их проектирую: от окна в стене до участка вокруг дома.</p>
+    </div>
+    <div class="mono">10 плагинов · 1 лаунчер</div>
+  </section>
+  <div class="screen"><video id="hero" src="assets/tools/all.mp4" poster="assets/tools/all.jpg" controls muted loop playsinline preload="metadata" aria-label="Обзорный ролик обо всех плагинах"></video></div>
+
+  <section class="block" style="border-top:0">
+    <h2>Все инструменты</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<main id="tool" hidden></main>
+
+<section class="launcher">
+  <div>
+    <div class="mono">Установка</div>
+    <h2 style="margin-top:10px">BIA Launcher</h2>
+    <p>Все плагины ставятся через один лаунчер. Напишите мне, и я пришлю доступ.</p>
+  </div>
+  <a class="btn solid" href="mailto:bia.bezhenar@ya.ru?subject=BIA%20Launcher">Получить доступ →</a>
+</section>
+<footer class="mono"><span>BIA architecture · Санкт-Петербург</span><span>bia.bezhenar@ya.ru</span></footer>
+
+<script>
+let g;
+const W = 1920, H = 1080;
+const BG='#0A0A0A', FG='#EFEEE9', MUTED='#9A9994', BODY='#C9C8C2', LINE='rgba(255,255,255,0.28)', ACC='#E9B872', SAGE='#8FA58A';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(u,a,b)=>clamp((u-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-t,3);
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const back=t=>{const c=1.6;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};}
+
+function font(size,weight=400,fam='Onest'){return `${weight} ${size}px "${fam}"`;}
+function txt(s,x,y,{size=28,weight=400,fam='Onest',color=FG,align='left',ls=0,alpha=1,base='alphabetic'}={}){
+  g.save();g.globalAlpha*=alpha;g.font=font(size,weight,fam);g.fillStyle=color;g.textAlign=align;g.textBaseline=base;g.letterSpacing=ls+'px';g.fillText(s,x,y);g.restore();
+}
+function wrap(s,maxW,size,weight=400){g.save();g.font=font(size,weight);const out=[];let l='';for(const w of s.split(' ')){const t=l?l+' '+w:w;if(g.measureText(t).width>maxW&&l){out.push(l);l=w;}else l=t;}out.push(l);g.restore();return out;}
+function rect(x,y,w,h,{fill,stroke,lw=2,alpha=1}={}){g.save();g.globalAlpha*=alpha;if(fill){g.fillStyle=fill;g.fillRect(x,y,w,h);}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.strokeRect(x,y,w,h);}g.restore();}
+function line(x1,y1,x2,y2,{stroke=FG,lw=2,alpha=1,dash}={}){g.save();g.globalAlpha*=alpha;g.strokeStyle=stroke;g.lineWidth=lw;if(dash)g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.restore();}
+function poly(pts,{fill,stroke,lw=2,alpha=1,close=true}={}){g.save();g.globalAlpha*=alpha;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));if(close)g.closePath();if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}g.restore();}
+/* polyline drawn up to fraction f of its length */
+function partial(pts,f,opt={}){if(f<=0)return;let L=0;const d=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);d.push(l);L+=l;}let r=L*f;const o=[pts[0]];for(let i=1;i<pts.length&&r>0;i++){const l=d[i-1];if(r>=l){o.push(pts[i]);r-=l;}else{o.push([lerp(pts[i-1][0],pts[i][0],r/l),lerp(pts[i-1][1],pts[i][1],r/l)]);r=0;}}
+  g.save();g.globalAlpha*=opt.alpha??1;g.strokeStyle=opt.stroke||FG;g.lineWidth=opt.lw||2;g.lineJoin='round';if(opt.dash)g.setLineDash(opt.dash);g.beginPath();o.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore();}
+
+const LOGO='M229.5 175.5 H344 A76 76 0 0 1 406.5 293 A76 76 0 0 1 380 440.5 H343 V365 A18.5 18.5 0 0 0 306 365 V440.5 H229.5 V289 H305.5 A18.5 18.5 0 0 0 305.5 252 H229.5 Z';
+function logo(x,y,h,color=FG){const k=h/267.5;g.save();g.translate(x,y);g.scale(k,k);g.translate(-229.5,-175.5);g.fillStyle=color;g.fill(new Path2D(LOGO));g.fillRect(497,175.5,114,265);g.fill(new Path2D('M660 176 H927.5 V443 H826.5 V275.5 H660 Z'));g.beginPath();g.arc(739.5,366,75.5,0,7);g.fill();g.restore();return 698*k;}
+
+const PX=720,PY=150,PW=1104,PH=814;
+function note(s,x,y,u,at,{align='left',size=44}={}){const t=eo(seg(u,at,at+0.5));if(t>0)txt(s,x,y+(1-t)*12,{size,weight:500,fam:'Caveat',color:ACC,alpha:t,align});}
+function chip(x,y,label,on){g.save();g.font=font(24,400);const w=g.measureText(label).width+44;g.restore();rect(x,y,w,52,on?{fill:FG}:{stroke:LINE,lw:1.5});txt(label,x+22,y+27,{size:24,color:on?BG:FG,base:'middle'});return w;}
+function chipRow(labels,cx,y,active){g.save();g.font=font(24,400);const ws=labels.map(l=>g.measureText(l).width+44);g.restore();let x=cx-(ws.reduce((a,b)=>a+b,0)+12*(labels.length-1))/2;labels.forEach((l,i)=>{chip(x,y,l,typeof active==='function'?active(i):active===i);x+=ws[i]+12;});}
+
+/* ---------- 01 Окна ---------- */
+function room(x,y,w,h,view,kind,a){
+  const vx=x+w/2+view*w, vy=y+h*0.44, s=0.58;
+  const P=(px,py)=>[vx+(px-vx)*s, vy+(py-vy)*s];
+  const A=[x,y],B=[x+w,y],C=[x+w,y+h],D=[x,y+h];
+  const a1=P(x,y),b1=P(x+w,y),c1=P(x+w,y+h),d1=P(x,y+h);
+  g.save();g.globalAlpha*=a;g.beginPath();g.rect(x,y,w,h);g.clip();
+  poly([A,B,b1,a1],{fill:'#2B2824'});poly([D,C,c1,d1],{fill:'#1C1815'});
+  poly([A,a1,d1,D],{fill:'#26221E'});poly([B,b1,c1,C],{fill:'#201D1A'});
+  const warm=['#6A5236','#5C4A35','#705a3c','#574532'][kind%4];
+  const bw=b1[0]-a1[0],bh=d1[1]-a1[1],bx=a1[0],by=a1[1],fl=by+bh;
+  rect(bx,by,bw,bh,{fill:warm});
+  const gr=g.createRadialGradient(bx+bw/2,by+bh*0.2,0,bx+bw/2,by+bh*0.2,bw*0.8);gr.addColorStop(0,'rgba(255,214,150,0.42)');gr.addColorStop(1,'rgba(255,214,150,0)');g.fillStyle=gr;g.fillRect(bx,by,bw,bh);
+  const dk='#16120F',md='#2A211A';
+  if(kind%4===0){rect(bx+bw*.14,fl-bh*.27,bw*.72,bh*.2,{fill:dk});rect(bx+bw*.2,fl-bh*.4,bw*.6,bh*.14,{fill:md});rect(bx+bw*.3,by+bh*.14,bw*.4,bh*.24,{fill:'#C9B08A',stroke:dk,lw:3});}
+  else if(kind%4===1){rect(bx+bw*.18,fl-bh*.34,bw*.5,bh*.05,{fill:dk});rect(bx+bw*.24,fl-bh*.34,5,bh*.34,{fill:dk});rect(bx+bw*.6,fl-bh*.34,5,bh*.34,{fill:dk});line(bx+bw*.46,by,bx+bw*.46,by+bh*.24,{stroke:dk,lw:3});poly([[bx+bw*.32,by+bh*.34],[bx+bw*.6,by+bh*.34],[bx+bw*.52,by+bh*.23],[bx+bw*.4,by+bh*.23]],{fill:'#F2D7A6'});}
+  else if(kind%4===2){for(let i=0;i<3;i++){const yy=by+bh*(.22+i*.2);rect(bx+bw*.1,yy,bw*.45,5,{fill:dk});for(let k=0;k<5;k++)rect(bx+bw*(.12+k*.08),yy-bh*(.09+((k+i)%3)*.02),bw*.05,bh*(.09+((k+i)%3)*.02),{fill:k%2?md:dk});}rect(bx+bw*.66,fl-bh*.5,bw*.24,bh*.5,{fill:md});}
+  else{rect(bx+bw*.12,fl-bh*.22,bw*.62,bh*.16,{fill:md});rect(bx+bw*.12,fl-bh*.42,bw*.08,bh*.42,{fill:dk});rect(bx+bw*.22,fl-bh*.3,bw*.18,bh*.09,{fill:'#D9C3A0'});line(bx+bw*.86,fl,bx+bw*.86,fl-bh*.55,{stroke:dk,lw:4});poly([[bx+bw*.78,fl-bh*.5],[bx+bw*.94,fl-bh*.5],[bx+bw*.9,fl-bh*.66],[bx+bw*.82,fl-bh*.66]],{fill:'#F2D7A6'});}
+  for(const [p,q] of [[A,a1],[B,b1],[C,c1],[D,d1]])line(p[0],p[1],q[0],q[1],{stroke:'rgba(239,238,233,0.18)',lw:1.5});
+  const veil=g.createLinearGradient(x,y,x+w,y+h);veil.addColorStop(0,'rgba(190,205,220,0.20)');veil.addColorStop(.45,'rgba(190,205,220,0.03)');veil.addColorStop(1,'rgba(190,205,220,0.10)');g.fillStyle=veil;g.fillRect(x,y,w,h);
+  g.restore();
+}
+function arrowCursor(x,y){poly([[x,y],[x,y+34],[x+9,y+26],[x+15,y+40],[x+22,y+37],[x+16,y+24],[x+27,y+24]],{fill:FG,stroke:BG,lw:2});}
+function scWindows(u){
+  /* wall */
+  rect(70,80,964,620,{fill:'#151514'});
+  for(let r=0;r<20;r++){const y=80+r*31;line(70,y,1034,y,{stroke:'rgba(255,255,255,0.055)',lw:1.5});for(let x=70+(r%2?40:0);x<1034;x+=80)line(x,y,x,y+31,{stroke:'rgba(255,255,255,0.055)',lw:1.5});}
+  line(30,700,1074,700,{stroke:FG,lw:3});
+  const open=eo(seg(u,1.3,2.0)), st=eio(seg(u,3.3,5.0));
+  const x=lerp(230,150,st), y=lerp(270,130,st), w=lerp(240,800,st)*(u<3.3?open:1), h=lerp(300,520,st)*(u<3.3?open:1);
+  if(open>0){
+    rect(x,y,w,h,{fill:'#0C0E10'});
+    const cols=Math.max(2,Math.round(lerp(240,800,st)/200)), rows=lerp(240,800,st)>420?2:1;
+    const rm=seg(u,6.0,7.0);
+    const view=0.36*Math.sin((u-6.4)*1.25);
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const cw=w/cols,ch=h/rows,cx=x+c*cw,cy=y+r*ch;
+      const sh=g.createLinearGradient(cx,cy,cx+cw,cy+ch);sh.addColorStop(0,'rgba(190,205,220,0.16)');sh.addColorStop(.5,'rgba(190,205,220,0.02)');sh.addColorStop(1,'rgba(190,205,220,0.08)');g.fillStyle=sh;g.fillRect(cx,cy,cw,ch);
+      if(rm>0){const a=eo(clamp(rm*2.2-(c+r)*0.25));if(a>0)room(cx,cy,cw,ch,view,c+r*2+ (r?1:0),a);}
+    }
+    rect(x,y,w,h,{stroke:FG,lw:8});
+    for(let c=1;c<cols;c++)line(x+c*w/cols,y,x+c*w/cols,y+h,{stroke:FG,lw:6});
+    for(let r=1;r<rows;r++)line(x,y+r*h/rows,x+w,y+r*h/rows,{stroke:FG,lw:6});
+    /* dimensions */
+    const da=seg(u,2.0,2.4)*(1-seg(u,5.8,6.3));
+    if(da>0){const mm=v=>String(Math.round(v*5/50)*50);
+      line(x,y-30,x+w,y-30,{stroke:ACC,lw:2,alpha:da});line(x,y-40,x,y-20,{stroke:ACC,alpha:da});line(x+w,y-40,x+w,y-20,{stroke:ACC,alpha:da});
+      txt(mm(w),x+w/2,y-40,{size:24,fam:'JetBrains Mono',color:ACC,align:'center',alpha:da});
+      line(x-30,y,x-30,y+h,{stroke:ACC,lw:2,alpha:da});line(x-40,y,x-20,y,{stroke:ACC,alpha:da});line(x-40,y+h,x-20,y+h,{stroke:ACC,alpha:da});
+      g.save();g.translate(x-40,y+h/2);g.rotate(-Math.PI/2);txt(mm(h),0,0,{size:24,fam:'JetBrains Mono',color:ACC,align:'center',alpha:da});g.restore();}
+  }
+  if(u<2.6){const t=eio(seg(u,0.3,1.25));const cx=lerp(700,232,t),cy=lerp(640,272,t);const cl=seg(u,1.25,1.75);if(cl>0&&cl<1){g.save();g.strokeStyle=ACC;g.globalAlpha*=1-cl;g.lineWidth=3;g.beginPath();g.arc(232,272,10+44*cl,0,7);g.stroke();g.restore();}
+    const drag=eo(seg(u,1.3,2.0));arrowCursor(cx+240*drag,cy+298*drag);}
+  if(u>1.9&&u<3.4)note('проём вырезается сам',510,330,u,1.9);
+  if(u>=3.9&&u<6.1)note('витражи — с настраиваемой сеткой',552,765,u,3.9,{align:'center'});
+  if(u>=6.6){
+    note('за стеклом — комнаты с глубиной',552,762,u,6.6,{align:'center'});
+    const t=eo(seg(u,6.6,7.2)), view=0.36*Math.sin((u-6.4)*1.25);
+    line(402,792,702,792,{stroke:LINE,lw:1.5,alpha:t});const ex=552+view*400;
+    g.save();g.globalAlpha*=t;g.fillStyle=FG;g.beginPath();g.arc(ex,792,9,0,7);g.fill();g.restore();
+    txt('взгляд',720,799,{size:18,fam:'JetBrains Mono',color:MUTED,alpha:t,ls:2});
+  }
+}
+
+/* ---------- 02 Оболочка ---------- */
+function scShell(u){
+  const c=Math.cos(Math.PI/6), s=62;
+  const a=6,b=4;const ox=PW/2-(a-b)*c*s/2, oy=PH/2+0.45*s-20;
+  const P=(x,y,z)=>[ox+(x-y)*c*s, oy+(x+y)*0.5*s-z*s];
+  const boxes=[{x:0,y:0,a:6,b:4,z0:0,z1:3.2},{x:.5,y:.5,a:4,b:3,z0:3.2,z1:6.4}];
+  const draw=eo(seg(u,0.3,1.2)), fl=seg(u,1.2,2.3), vg=seg(u,2.0,3.0), wn=seg(u,2.9,4.5);
+  const rnd=rng(11);
+  line(80,P(a,b,0)[1]+12,PW-80,P(a,b,0)[1]+12,{stroke:LINE,lw:1.5});
+  for(const [bi,bx] of boxes.entries()){
+    const {x,y,z0,z1}=bx, X=x+bx.a, Y=y+bx.b;
+    const L=[P(x,Y,z0),P(X,Y,z0),P(X,Y,z1),P(x,Y,z1)], R=[P(X,Y,z0),P(X,y,z0),P(X,y,z1),P(X,Y,z1)], T=[P(x,y,z1),P(X,y,z1),P(X,Y,z1),P(x,Y,z1)];
+    poly(L,{fill:'#1B1B1A',alpha:draw});poly(R,{fill:'#141413',alpha:draw});poly(T,{fill:'#242423',alpha:draw});
+    /* windows */
+    const faces=[{n:Math.round(bx.a),pt:(t,z)=>P(x+t*bx.a,Y,z)},{n:Math.round(bx.b),pt:(t,z)=>P(X,Y-t*bx.b,z)}];
+    const nf=4;
+    faces.forEach((f,fi)=>{for(let k=0;k<nf;k++)for(let i=0;i<f.n;i++){const order=(bi*nf+k)/8+ (i/f.n)*0.12;const al=eo(clamp((wn*1.25-order)*5));const lit=rnd()<0.28;if(al<=0)continue;
+      const zz0=z0+k*0.8,t0=(i+.14)/f.n,t1=(i+.86)/f.n;poly([f.pt(t0,zz0+.16),f.pt(t1,zz0+.16),f.pt(t1,zz0+.66),f.pt(t0,zz0+.66)],{fill:lit?'#B9925C':'#39444C',stroke:'rgba(239,238,233,0.55)',lw:1.2,alpha:al});}
+      for(let k=1;k<nf;k++){const al=clamp(fl*8-(bi*4+k));if(al>0)partial([f.pt(0,z0+k*.8),f.pt(1,z0+k*.8)],eo(al),{stroke:'rgba(239,238,233,0.6)',lw:1.5});}
+      for(let i=1;i<f.n;i++){const al=clamp(vg*(f.n+2)-i);if(al>0)partial([f.pt(i/f.n,z0),f.pt(i/f.n,z1)],eo(al),{stroke:'rgba(239,238,233,0.34)',lw:1.2});}});
+    for(const F of [L,R,T])partial([...F,F[0]],draw,{stroke:FG,lw:2.5});
+  }
+  note('объём → этажи, сетка, окна',552,780,u,1.6,{align:'center'});
+}
+
+/* ---------- 03 Фасад НВФ ---------- */
+function scVent(u){
+  const X=80,Y=90,Wd=944,Hd=540;
+  rect(X,Y,Wd,Hd,{fill:'#161615'});
+  for(let x=X+30;x<X+Wd;x+=59)line(x,Y,x,Y+Hd,{stroke:'rgba(255,255,255,0.10)',lw:2});
+  const mats=[{at:0.4,w:118,h:60,gap:4,fill:['#5A564E','#625E55','#555149'],bond:0},{at:1.9,w:236,h:90,gap:5,fill:['#6E665A','#665F54','#746B5E'],bond:.5},{at:3.4,w:157.33,h:108,gap:9,fill:['#575C61','#5E6368','#52575C'],bond:0}];
+  g.save();g.beginPath();g.rect(X,Y,Wd,Hd);g.clip();
+  mats.forEach((m,mi)=>{if(u<m.at)return;const rnd=rng(7+mi);const rows=Math.ceil(Hd/m.h);
+    for(let r=0;r<rows;r++){const off=(r%2)*m.bond*m.w;for(let c=-1;c<Math.ceil(Wd/m.w);c++){const x=X+c*m.w+off,y=Y+Hd-(r+1)*m.h;const tone=m.fill[Math.floor(rnd()*3)];
+      const d=(c/(Wd/m.w)*0.6+r/rows*0.5);const t=eo(clamp((u-m.at-d*0.8)/0.3));if(t<=0)continue;
+      g.save();g.globalAlpha*=t;const k=(1-t)*10;rect(x,y,m.w+0.5,m.h+0.5,{fill:'#161615'});rect(x+m.gap/2+k,y+m.gap/2-k,m.w-m.gap,m.h-m.gap,{fill:tone});
+      if(mi===2)rect(x+m.gap/2+7+k,y+m.gap/2+7-k,m.w-m.gap-14,m.h-m.gap-14,{stroke:'rgba(255,255,255,0.18)',lw:1.5});g.restore();}}});
+  g.restore();
+  for(let r=0;r<2;r++)for(let c=0;c<3;c++){const x=X+118+c*295,y=Y+100+r*240;rect(x,y,118,150,{fill:'#0C0E10',stroke:FG,lw:5});line(x+59,y,x+59,y+150,{lw:3});}
+  rect(X,Y,Wd,Hd,{stroke:FG,lw:2.5});line(30,Y+Hd,1074,Y+Hd,{lw:3});
+  const act=u<1.9?0:u<3.4?1:2;
+  chipRow(['Керамогранит','Фиброцемент','Металлокассеты'],552,668,act);
+  note('панели раскладываются по фасаду',552,778,u,1.0,{align:'center'});
+}
+
+/* ---------- 04 Выгрузка ---------- */
+function scExport(u){
+  const c=Math.cos(Math.PI/6),s=40,a=5,b=3,h=5,ox=190,oy=350;
+  const P=(x,y,z)=>[ox+(x-y)*c*s,oy+(x+y)*.5*s-z*s];
+  poly([P(0,b,0),P(a,b,0),P(a,b,h),P(0,b,h)],{fill:'#1B1B1A',stroke:FG});poly([P(a,b,0),P(a,0,0),P(a,0,h),P(a,b,h)],{fill:'#121211',stroke:FG});poly([P(0,0,h),P(a,0,h),P(a,b,h),P(0,b,h)],{fill:'#262625',stroke:FG});
+  for(let k=1;k<5;k++){line(...P(0,b,k),...P(a,b,k),{stroke:LINE,lw:1.5});line(...P(a,b,k),...P(a,0,k),{stroke:LINE,lw:1.5});}
+  txt('модель',ox+40,oy+215,{size:20,fam:'JetBrains Mono',color:MUTED,align:'center',ls:2});
+  const col=eo(seg(u,2.3,2.7)), sh=eo(seg(u,3.0,3.4)), cut=eo(seg(u,3.7,4.1));
+  const sheets=[[450,100,5,'фасад_1.png'],[775,100,4,'фасад_2.png'],[450,385,3,'фасад_3.png'],[775,385,2,'разрез.png']];
+  sheets.forEach(([x,y,n,name],i)=>{const t=eio(seg(u,0.5+i*0.22,1.4+i*0.22));if(t<=0)return;
+    const w=300,hh=235,cx=lerp(ox+20,x+w/2,t),cy=lerp(280,y+hh/2,t),k=lerp(0.15,1,t);
+    g.save();g.translate(cx,cy);g.scale(k,k);g.translate(-w/2,-hh/2);
+    rect(0,0,w,hh,{fill:FG});
+    const bw=50+n*36,bx=(w-bw)/2,by=44,bh=160,isCut=i===3&&cut>0;
+    if(col>0){rect(bx,by,bw,bh,{fill:'#C9AE8B',alpha:col});}
+    for(let r=0;r<4;r++)for(let j=0;j<n;j++){const wx=bx+18+j*36,wy=by+14+r*37;if(col>0)rect(wx,wy,22,24,{fill:'#6F8798',alpha:col});if(sh>0){rect(wx,wy,22,6,{fill:'rgba(0,0,0,0.45)',alpha:sh});rect(wx,wy,5,24,{fill:'rgba(0,0,0,0.45)',alpha:sh});}rect(wx,wy,22,24,{stroke:BG,lw:1.5});}
+    if(sh>0){poly([[bx+bw,by+16],[bx+bw+26,by+40],[bx+bw+26,by+bh],[bx+bw,by+bh]],{fill:'rgba(10,10,10,0.28)',alpha:sh});rect(bx,by,bw,9,{fill:'rgba(10,10,10,0.3)',alpha:sh});}
+    rect(bx,by,bw,bh,{stroke:BG,lw:2});line(14,by+bh,w-14,by+bh,{stroke:BG,lw:3});
+    if(isCut){g.save();g.globalAlpha*=cut;g.fillStyle=BG;for(let r=0;r<=4;r++)g.fillRect(bx-4,by+r*39,bw+8,7);g.fillRect(bx-4,by,10,bh);g.fillRect(bx+bw-6,by,10,bh);g.restore();}
+    txt(name,14,hh-11,{size:17,fam:'JetBrains Mono',color:BG});
+    g.restore();});
+  const on=[u>=3.7,u>=1.6,u>=2.3,u>=3.0];
+  chipRow(['Разрез','Линии','Цвет','Тени'],552,668,i=>on[i]);
+  note('из модели — сразу в PNG',552,778,u,1.6,{align:'center'});
+}
+
+/* ---------- 05 Дороги ---------- */
+function bez(p,t){const m=1-t;return [0,1].map(i=>m*m*m*p[0][i]+3*m*m*t*p[1][i]+3*m*t*t*p[2][i]+t*t*t*p[3][i]);}
+function spine(p,n=240){const pts=[],nor=[];for(let i=0;i<=n;i++){const t=i/n,q=bez(p,t),q2=bez(p,Math.min(1,t+.002)),q1=bez(p,Math.max(0,t-.002));const dx=q2[0]-q1[0],dy=q2[1]-q1[1],l=Math.hypot(dx,dy);pts.push(q);nor.push([-dy/l,dx/l]);}return {pts,nor};}
+const off=(S,d)=>S.pts.map((p,i)=>[p[0]+S.nor[i][0]*d,p[1]+S.nor[i][1]*d]);
+function ribbon(S,d1,d2,f,fill){if(f<=0)return;const n=Math.max(2,Math.floor(f*S.pts.length));poly([...off(S,d1).slice(0,n),...off(S,d2).slice(0,n).reverse()],{fill});}
+function scRoads(u){
+  const S=spine([[-40,600],[330,640],[500,130],[1150,210]]);
+  const ax=eio(seg(u,0.3,1.4)), rd=eio(seg(u,1.1,2.5)), cb=eio(seg(u,2.0,3.1)), sw=eio(seg(u,2.7,4.1));
+  ribbon(S,-68,68,rd,'#242423');for(const d of [-68,68])partial(off(S,d),rd,{lw:2.5});
+  for(const d of [-56,56])partial(off(S,d),rd,{lw:1.5,stroke:'rgba(239,238,233,0.6)'});
+  for(const d of [-74,74])partial(off(S,d),cb,{lw:9,stroke:'#BDBBB3'});
+  ribbon(S,-132,-82,sw,'#1B1A18');ribbon(S,82,132,sw,'#1B1A18');
+  for(const d of [-132,132])partial(off(S,d),sw,{lw:2});
+  for(let i=0;i<S.pts.length*sw;i+=4){for(const [a,b] of [[-132,-82],[82,132]]){const p=S.pts[i],n=S.nor[i];line(p[0]+n[0]*a,p[1]+n[1]*a,p[0]+n[0]*b,p[1]+n[1]*b,{stroke:'rgba(255,255,255,0.14)',lw:1.2});}}
+  if(u<1.3)partial(S.pts,ax,{stroke:ACC,lw:3,dash:[18,12]});else partial(S.pts,1,{stroke:rd>0.9?FG:ACC,lw:3,dash:[18,14]});
+  /* profile */
+  const t=eo(seg(u,2.4,3.0));g.save();g.globalAlpha*=t;
+  rect(610,540,450,230,{fill:BG,stroke:LINE,lw:1.5});txt('ПРОФИЛЬ',634,580,{size:18,fam:'JetBrains Mono',color:MUTED,ls:2});
+  poly([[640,668],[720,668],[720,662],[732,662],[732,688],[834,682],[936,688],[936,662],[948,662],[948,668],[1030,668]],{stroke:FG,lw:3,close:false});
+  [['тротуар',680],['полоса',783],['полоса',885],['тротуар',989]].forEach(([l,x])=>txt(l,x,730,{size:18,color:BODY,align:'center'}));
+  line(834,640,834,700,{stroke:ACC,lw:2,dash:[6,6]});g.restore();
+  note('профиль, полосы, борта, тротуары',60,90,u,0.6);
+}
+
+/* ---------- 06 Благоустройство ---------- */
+function scLandscape(u){
+  const A=spine([[60,720],[300,540],[270,380],[520,370]],160), B=spine([[520,370],[760,360],[720,640],[1060,650]],160), C=spine([[520,370],[680,320],[860,270],[1070,130]],160), D=spine([[520,370],[520,340],[520,300],[520,262]],60);
+  rect(380,70,280,190,{fill:'#1B1B1A',stroke:FG,lw:3});
+  for(let k=-180;k<280;k+=22){g.save();g.beginPath();g.rect(380,70,280,190);g.clip();line(380+k,260,380+k+190,70,{stroke:'rgba(255,255,255,0.10)',lw:1.5});g.restore();}
+  txt('дом',520,172,{size:28,weight:300,align:'center'});
+  const paths=[[D,0.3],[A,0.6],[B,0.9],[C,1.2]].map(([S,at])=>[S,eio(seg(u,at,at+1.0))]);
+  for(const [S,f] of paths)partial(S.pts,f,{stroke:FG,lw:48});
+  for(const [S,f] of paths)partial(S.pts,f,{stroke:'#2C2A26',lw:44});
+  const rnd=rng(29),placed=[],all=[...A.pts,...B.pts,...C.pts,...D.pts];
+  let tries=0,n=0;
+  while(n<46&&tries<3000){tries++;const x=40+rnd()*1020,y=50+rnd()*640,big=n<26,r=big?22+rnd()*20:9+rnd()*7;
+    if(x>350-r&&x<690+r&&y>40-r&&y<290+r)continue;
+    if(all.some(p=>Math.hypot(p[0]-x,p[1]-y)<r+34))continue;
+    if(placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<q[2]+r+8))continue;
+    placed.push([x,y,r]);const at=1.7+(n/46)*2.3;n++;const t=seg(u,at,at+0.4);if(t<=0)continue;const rr=r*back(t);
+    g.save();g.strokeStyle=SAGE;g.fillStyle=big?'rgba(143,165,138,0.20)':'rgba(143,165,138,0.45)';g.lineWidth=2;g.beginPath();g.arc(x,y,Math.max(0,rr),0,7);g.fill();g.stroke();
+    if(big){for(let k=0;k<7;k++){const an=k/7*6.283+x;line(x,y,x+Math.cos(an)*rr*.72,y+Math.sin(an)*rr*.72,{stroke:'rgba(143,165,138,0.7)',lw:1.3});}g.fillStyle=SAGE;g.beginPath();g.arc(x,y,3,0,7);g.fill();}g.restore();}
+  note('участок и дорожки',552,785,u,2.0,{align:'center'});
+}
+
+/* ---------- 07 Уровни ---------- */
+function scLevels(u){
+  const ys=[660,490,320,150];
+  line(40,660,600,660,{lw:3});
+  for(let x=50;x<600;x+=22)line(x,678,x+16,662,{stroke:LINE,lw:1.5});
+  for(const x of [110,430])rect(x,150,16,510,{fill:'#57554F'});
+  for(const y of ys.slice(1))rect(100,y,356,16,{fill:FG});
+  rect(100,660,356,14,{fill:FG});rect(100,126,16,24,{fill:FG});rect(440,126,16,24,{fill:FG});
+  for(let r=0;r<3;r++){const y=ys[r]-118;rect(114,y,8,76,{fill:'#6F8798'});rect(434,y,8,76,{fill:'#6F8798'});}
+  const lv=[['1 этаж','±0,000'],['2 этаж','+3,300'],['3 этаж','+6,600'],['Кровля','+9,900']];
+  const act=u<3.0?-1:Math.min(3,Math.floor((u-3.0)/0.55));
+  lv.forEach(([nm,val],i)=>{const t=eo(seg(u,0.5+i*0.35,1.1+i*0.35));if(t<=0)return;const y=ys[i],on=i===act,col=on?ACC:FG;
+    partial([[456,y],[700,y]],t,{stroke:col,lw:on?3:1.5,dash:[10,8]});
+    g.save();g.globalAlpha*=t;poly([[630,y],[618,y-18],[642,y-18]],{fill:col});line(630,y-18,630,y-44,{stroke:col});line(630,y-44,736,y-44,{stroke:col});
+    txt(val,634,y-52,{size:28,fam:'JetBrains Mono',color:col});txt(nm,634,y+28,{size:22,color:on?ACC:BODY});g.restore();});
+  const t=eo(seg(u,2.0,2.6));g.save();g.globalAlpha*=t;
+  rect(786,190,288,390,{fill:'#111110',stroke:LINE,lw:1.5});txt('УРОВНИ',810,236,{size:18,fam:'JetBrains Mono',color:MUTED,ls:3});line(786,262,1074,262,{stroke:LINE,lw:1.5});
+  [...lv].reverse().forEach(([nm,val],k)=>{const i=3-k,y=262+k*79;if(i===act)rect(787,y+1,286,78,{fill:FG});const col=i===act?BG:FG;txt(nm,810,y+48,{size:24,color:col});txt(val,1052,y+48,{size:22,fam:'JetBrains Mono',color:col,align:'right'});line(786,y+79,1074,y+79,{stroke:LINE,lw:1});});
+  g.restore();
+  note('отметки с именами — в одной панели',552,775,u,2.6,{align:'center'});
+}
+
+/* ---------- 08 Link Manager ---------- */
+function scLinks(u){
+  const types=['SKP','DWG','DXF','IFC'],xs=[170,424,678,932];
+  const mx=552,my=300;
+  types.forEach((t,i)=>{const a=eo(seg(u,0.3+i*0.18,0.8+i*0.18));if(a<=0)return;const x=xs[i];
+    g.save();g.globalAlpha*=a;const y=70-(1-a)*20;poly([[x-52,y],[x+28,y],[x+52,y+24],[x+52,y+112],[x-52,y+112]],{fill:'#141413',stroke:FG});poly([[x+28,y],[x+28,y+24],[x+52,y+24]],{stroke:FG,close:false});txt(t,x,y+78,{size:28,fam:'JetBrains Mono',align:'center'});g.restore();
+    const pts=[[x,182],[x,218],[mx+(i-1.5)*26,218],[mx+(i-1.5)*26,my-46]];const f=eo(seg(u,0.9+i*0.15,1.6+i*0.15));partial(pts,f,{stroke:LINE,lw:2});
+    if(f>=1){const k=((u*0.7+i*0.27)%1);const L=[36,Math.abs(mx+(i-1.5)*26-x),36];let d=k*(L[0]+L[1]+L[2]);let p;if(d<L[0])p=[x,182+d];else if(d<L[0]+L[1])p=[x+Math.sign(mx-x)*(d-L[0]),218];else p=[mx+(i-1.5)*26,218+(d-L[0]-L[1])];g.save();g.fillStyle=ACC;g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill();g.restore();}});
+  const mt=eo(seg(u,0.6,1.1));rect(mx-120,my-46,240,70,{fill:FG,alpha:mt});txt('модель SketchUp',mx,my-4,{size:24,color:BG,align:'center',alpha:mt});
+  const cols=[60,330,720,900];
+  const ta=eo(seg(u,1.5,2.0));g.save();g.globalAlpha*=ta;['СВЯЗЬ','ПУТЬ','ЕДИНИЦЫ','МАСШТАБ'].forEach((h,i)=>txt(h,cols[i],392,{size:18,fam:'JetBrains Mono',color:MUTED,ls:2}));line(40,412,1064,412,{stroke:LINE,lw:1.5});g.restore();
+  const rows=[['Окружение.skp','links/context/','м','1,0'],['Генплан.dwg','links/dwg/','м','1,0'],['Фасад.dxf','links/dxf/','мм','1,0'],['Каркас.ifc','links/ifc/','мм','1,0']];
+  rows.forEach((r,i)=>{const a=eo(seg(u,1.8+i*0.25,2.3+i*0.25));if(a<=0)return;const y=412+i*70;g.save();g.globalAlpha*=a;
+    r.forEach((v,k)=>txt(v,cols[k]+(1-a)*14,y+45,{size:25,fam:k?'JetBrains Mono':'Onest',color:k?BODY:FG}));
+    if(i===1&&u>3.5)rect(cols[2]-14,y+13,76,44,{stroke:ACC,lw:2.5,alpha:seg(u,3.5,3.8)});
+    line(40,y+70,1064,y+70,{stroke:LINE,lw:1});g.restore();});
+  note('все связи модели под рукой',552,765,u,3.0,{align:'center'});
+}
+
+
+/* ---------- 09 Tools: пока без описания, нейтральный рисунок ---------- */
+function scTools(u){
+  const cols=4,rows=3,w=190,h=150,gp=34,x0=(PW-(cols*w+(cols-1)*gp))/2,y0=120;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const i=r*cols+c,t=eo(seg(u,0.3+i*0.12,0.9+i*0.12));if(t<=0)continue;
+    const x=x0+c*(w+gp),y=y0+r*(h+gp)+(1-t)*18,cx=x+w/2,cy=y+h/2,k=i%4;
+    g.save();g.globalAlpha*=t;rect(x,y,w,h,{stroke:LINE,lw:1.5});
+    const f=eo(seg(u,0.6+i*0.12,1.6+i*0.12));
+    if(k===0)partial([[cx-42,cy+34],[cx+42,cy-34]],f,{lw:4});
+    else if(k===1)partial([[cx-40,cy-30],[cx+40,cy-30],[cx+40,cy+30],[cx-40,cy+30],[cx-40,cy-30]],f,{lw:4});
+    else if(k===2){g.strokeStyle=FG;g.lineWidth=4;g.beginPath();g.arc(cx,cy,38,-Math.PI/2,-Math.PI/2+Math.PI*2*f);g.stroke();}
+    else partial([[cx-44,cy+30],[cx,cy-36],[cx+44,cy+30],[cx-44,cy+30]],f,{lw:4});
+    g.restore();
+  }
+  note('скоро расскажу подробнее',PW/2,740,u,2.0,{align:'center'});
+}
+/* ---------- 10 Massing: пока без описания, рисунок по названию ---------- */
+function scMass(u){
+  const c=Math.cos(Math.PI/6),s=52,ox=PW/2,oy=250;
+  const P=(x,y,z)=>[ox+(x-y)*c*s,oy+(x+y)*0.5*s-z*s];
+  line(...P(-1,-1,0),...P(9,-1,0),{stroke:LINE});line(...P(9,-1,0),...P(9,8,0),{stroke:LINE});line(...P(9,8,0),...P(-1,8,0),{stroke:LINE});line(...P(-1,8,0),...P(-1,-1,0),{stroke:LINE});
+  const B=[[0,0,2,3,3.2],[3,0,3,2,1.6],[7,0,1.6,4,4],[0,4,3,3,1.2],[4,3,2,2,5.2],[4,6,4,1.4,2]];
+  B.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])).forEach(([x,y,a,b,h],i)=>{const t=eo(seg(u,0.4+i*0.35,1.5+i*0.35));if(t<=0)return;const z=h*t,X=x+a,Y=y+b;
+    poly([P(x,Y,0),P(X,Y,0),P(X,Y,z),P(x,Y,z)],{fill:'#1B1B1A',stroke:FG});
+    poly([P(X,Y,0),P(X,y,0),P(X,y,z),P(X,Y,z)],{fill:'#141413',stroke:FG});
+    poly([P(x,y,z),P(X,y,z),P(X,Y,z),P(x,Y,z)],{fill:'#2A2A29',stroke:FG});});
+  note('скоро расскажу подробнее',PW/2,770,u,2.6,{align:'center'});
+}
+
+/* Содержимое раздела «Инструменты».
+   Тексты взяты из описаний и панелей самих плагинов; у трёх описаний пока нет. */
+const TOOLS = [
+{
+  id:'okna', name:'BIA Окна', d:11, draw:scWindows, video:'assets/tools/okna.mp4', poster:'assets/tools/okna.jpg',
+  short:'Окна, витражи и вставки фасада, которые сами режут проём.',
+  lead:'Окна, витражи и вставки фасада. Элемент сам режет проём в стене, а за стеклом может появиться комната с глубиной.',
+  steps:['Выберите окно, витраж или вставку, задайте размер или возьмите пресет.',
+         'Щёлкните по стене: проём вырежется сам.',
+         'Настройте сетку и заполнение: стойки, ригели, дверь, панель, вентиляционную решётку.',
+         'Включите интерьер за стеклом, жилой или коммерческий.'],
+  groups:[
+    ['Окно в стене',['Откосы подстраиваются по соседним элементам','Профили сшиваются на углах стен','Отлив, перемычка и подоконник','Правка сетки прямо в модели']],
+    ['Витражи',['Деление по числу панелей, по шагу или списком','Линии этажей, ригель перекрытия и глухая полоса','Объединение ячеек и двери']],
+    ['Интерьеры',['Жилые и коммерческие помещения','Три исполнения: параллакс, объёмные модели или фото','Свет: горит, не горит или случайно']],
+    ['Сразу много',['«Такие же» и «Того же типа»: выбрать все похожие','Замена старых компонентов с сохранением размера','Оборудование на кровле из каталога одним щелчком']]
+  ],
+  manual:'Вручную на каждое окно нужно вырезать проём, собрать раму, створки и откосы. Здесь это один щелчок, а одна правка расходится по всем выделенным окнам.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'obolochka', name:'BIA Оболочка', d:5.5, draw:scShell, video:'assets/tools/obolochka.mp4', poster:'assets/tools/obolochka.jpg',
+  short:'Параметрические фасады на объёмах массинга.',
+  lead:'Выделяете дом, секцию или группу застройки и получаете фасад: этажи, окна и кровлю. Сетку и балконы можно включить.',
+  steps:['Выделите объём дома, секцию или группу застройки.',
+         'Выберите тип фасада, нажмите «Взять», затем «Применить».',
+         'Настройте окна, этажи, сетку и первый этаж.',
+         'Сохраните свой тип фасада или вернитесь к массингу одной кнопкой.'],
+  groups:[
+    ['Фасад и сетка',['Штукатурка, кирпич, бетон, камень, дерево, терракота, металл, стекло','Ритм пролётов: A, AB, AAB и другие','Оси на фасаде ставятся и двигаются мышью','Пилоны, пояса, крупный ордер, сдвиг окон']],
+    ['Первые этажи',['Витрины и коммерция по нарисованной траектории','Вывески с названиями и маркизы','Входные группы с номерами','Лестничные клетки и глухие участки']],
+    ['Балконы и кровля',['Балконы и лоджии, в том числе блоками по клику','Кровли: плоская, зелёная, двускатная, вальмовая, односкатная','Вечерний вид']]
+  ],
+  manual:'Не нужно моделировать каждое окно и этаж: фасад собирается на объёме и пересобирается после правки настроек.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'fasad-nvf', name:'BIA Фасад · НВФ', d:5.5, draw:scVent, video:'assets/tools/fasad-nvf.mp4', poster:'assets/tools/fasad-nvf.jpg',
+  short:'Раскладка панелей навесного фасада.',
+  lead:'Раскладывает панели из керамогранита, фиброцемента и металлокассет по стене с учётом проёмов.',
+  steps:['Нажмите «Облицевать стену», щёлкните по грани и нажмите Enter.',
+         'Выберите тип панелей, размер и швы.',
+         'Проёмы и режущие компоненты вырезаются из раскладки; другие элементы можно добавить в список вырезающих.',
+         'Поправьте швы мышью и проверьте типоразмеры.'],
+  groups:[
+    ['Раскладка',['От точки привязки или швы по проёмам','Разбежка рядов: 1/2, 1/3, 1/4 или своя','Узкие доборы можно подсветить красным','Стыковка панелей на углах здания']],
+    ['Правка',['Шов тянется мышью или задаётся числом','Панели можно слить, разрезать или убрать','Направляющие добавляют дополнительные швы']],
+    ['Цвет и подсчёт',['Микс цветов по долям, шахматка, ряды, градиент','Таблица типоразмеров с подсветкой в модели','Свои типы раскладки']]
+  ],
+  manual:'Не нужно вычерчивать швы и пересчитывать подрезки: раскладка строится по стене, а типоразмеры видны в таблице.',
+  platform:'SketchUp'
+},
+{
+  id:'vygruzka', name:'BIA Выгрузка фасадов', d:5.5, draw:scExport, video:'assets/tools/vygruzka.mp4', poster:'assets/tools/vygruzka.jpg',
+  short:'Фасады из модели в готовые файлы.',
+  lead:'Из модели SketchUp в готовые файлы: фасады по сторонам света, PSD со слоями, маски материалов, таблица в Excel и PDF в масштабе.',
+  steps:['Выделите здание и нажмите «Автофасады».',
+         'Выберите масштаб и отметьте, что нужно выгрузить.',
+         'Нажмите «Выгрузить отмеченные».',
+         'При желании оформите фасад в «Студии»: небо, деревья и облака.'],
+  groups:[
+    ['Фасады',['Четыре стороны света за одно нажатие','Ширина и высота в списке фасадов','Можно нарисовать фасад самому']],
+    ['Что на выходе',['Цвет, линии и тени под 45° в PNG','PSD со слоями','Маски материалов','Экспликация материалов с площадями в Excel','Лист PDF в масштабе']],
+    ['Студия фасада',['Свет и тени','Дымка дальнего плана','Небо, деревья и облака']]
+  ],
+  manual:'Не нужно настраивать вид, стиль и тени для каждой стороны и выгружать картинки по одной.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'dorogi', name:'BIA Дороги', d:5.5, draw:scRoads,
+  short:'Улицы и дороги по профилям.',
+  lead:'Улицы и дороги по профилям: ось с кривыми, полосы, борта, тротуары, газоны, разметка и перекрёстки.',
+  steps:['Нарисуйте ось в модели или выберите готовые линии.',
+         'Выберите поперечный профиль из библиотеки или соберите свой.',
+         'Добавьте перекрёстки, въезды, переходы, остановки и парковки.',
+         'Посадите дорогу на рельеф и выгрузите ведомость объёмов в CSV.'],
+  groups:[
+    ['Ось и профиль',['Библиотека поперечных профилей','Инженерные сети под дорогой на своих тегах','Продольный профиль с отметками и уклонами']],
+    ['Узлы и двор',['Перекрёстки с закруглениями и переходами','Въезды, проезды во двор, тупики с разворотом','Проверка пожарного проезда']],
+    ['Рельеф и подача',['Откосы насыпи и выемки','Мосты и эстакады','Деревья, фонари, машины и люди, времена года']]
+  ],
+  manual:'Меняете профиль, и дорога, перекрёстки и проезды перестраиваются под него. Переделывать их руками не нужно.',
+  note:'Часть значений по умолчанию ориентировочные: перед выпуском проекта сверяйте их с действующими СП и ГОСТ.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'blagoustroistvo', name:'BIA Благоустройство', d:5.5, draw:scLandscape,
+  short:'Процедурное благоустройство и дорожки.',
+  lead:'Благоустройство общественных пространств: пути по линиям желания, зоны, мощение, деревья, свет и малые формы.',
+  steps:['Задайте контур участка и входы.',
+         'Настройте доли функций: транзит, тихий отдых, детская, спорт, кафе, газон.',
+         'Нажмите «Построить».',
+         'Не подошло: возьмите другой вариант, перенесите или уберите зону.'],
+  groups:[
+    ['Пути и зоны',['Пути первого и второго класса и тропы','Зоны по долям функций','Бульвар или главную аллею можно нарисовать самому']],
+    ['Мощение и озеленение',['Мощение с раскладкой','Ряды вдоль аллей, группы и солитеры','Доля хвойных, высота и плотность посадки']],
+    ['Свет и подача',['Опоры, мачты, столбики, подсветка в грунте','Малые архитектурные формы','Смена сезона']]
+  ],
+  manual:'Следующий вариант получается перестроением, а не рисованием с нуля.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'urovni', name:'BIA Уровни', d:5.5, draw:scLevels,
+  short:'Именованные отметки этажей и планировки по уровням.',
+  lead:'Уровни как в Revit: именованные отметки, панель с разрезом и DWG-планировки по этажам.',
+  steps:['Укажите ±0.000 щелчком по точке модели.',
+         'Добавьте уровни по одному или сразу несколько типовых этажей.',
+         'Подложите планировки DWG или DXF на нужные уровни.',
+         'Привязывайте окна и витражи к плоскостям уровней.'],
+  groups:[
+    ['Отметки',['Название и отметка в миллиметрах','Новый уровень по высоте из модели','Абсолютная отметка нуля','Разрез, где уровень тянется мышью']],
+    ['В модели',['Плоскость, пунктир или линия пересечения со стенами','Защита от случайного сдвига','Показ для всей модели или для выделенного']],
+    ['Планировки',['DWG и DXF по уровням','Не сохраняются в файл модели','Поиск слоёв и цвета из чертежа']]
+  ],
+  manual:'Отметки не нужно держать в голове и вводить заново: они названы и лежат в одной панели.',
+  note:'Для чтения DWG нужен AutoCAD; без него можно подключать DXF.',
+  platform:'SketchUp 2026'
+},
+{
+  id:'link-manager', name:'BIA Link Manager', d:5.5, draw:scLinks,
+  short:'Связи SKP, DWG, DXF и IFC в одной таблице.',
+  lead:'Связи SKP, DWG, DXF и IFC в одной таблице: статусы, пути, единицы и масштаб импорта.',
+  steps:['Подключите файлы.',
+         'Проверьте источники и обновите изменённые.',
+         'Приведите пути в порядок: абсолютные, относительные или массовая замена папки.',
+         'Тяжёлые модели переведите в прокси, перед выгрузкой верните полные.'],
+  groups:[
+    ['Связи',['Статусы: изменённые, недоступные, ожидают перезагрузки','Метки и поиск','Изолировать и приблизить']],
+    ['Пути',['Поиск потерянных источников по папкам','Замена начала пути без переноса файлов','Предпросмотр «было → станет»']],
+    ['Прокси и импорт',['Контуры, габарит или объёмы вместо тяжёлой геометрии','Калибровка масштаба и единицы','Журнал действий']]
+  ],
+  manual:'Не нужно переподключать файлы по одному, когда переехала папка проекта.',
+  platform:'Windows, SketchUp 2023 и новее'
+},
+{
+  id:'tools', name:'BIA Tools', d:5.5, draw:scTools,
+  short:'Описание готовится.', lead:'Описание этого инструмента готовится.',
+  steps:[], groups:[], manual:'', soon:'', platform:''
+},
+{
+  id:'massing', name:'BIA Massing', d:5.5, draw:scMass,
+  short:'Описание готовится.', lead:'Описание этого инструмента готовится.',
+  steps:[], groups:[], manual:'', soon:'', platform:''
+}
+];
+
+const ICONS = {
+  'okna':'<path d="M70 12h100v86H70z M78 20h84v70H78z M120 20v70 M78 52h84 M40 98h160"></path>',
+  'obolochka':'<path d="M50 34L130 16L196 34L116 56z M50 34v52l66 20V56 M116 106l80-24V34 M50 51l66 21 80-22 M50 68l66 21 80-23 M72 41v52 M94 49v52 M143 49v50 M170 41v50"></path>',
+  'fasad-nvf':'<path d="M44 12h152v86H44z M44 40h152 M44 70h152 M94 12v28 M146 12v28 M68 40v30 M120 40v30 M172 40v30 M94 70v28 M146 70v28"></path>',
+  'vygruzka':'<path d="M40 92H200 M52 92V30l68-18 68 18v62 M68 44h20v18H68z M110 44h20v18h-20z M152 44h20v18h-20z M108 92V72h24v20 M52 102H188 M52 98v8 M188 98v8 M214 30V92 M210 30h8 M210 92h8"></path>',
+  'dorogi':'<path d="M20 90C80 90 80 30 140 30H220 M20 66C62 66 66 10 140 10H220 M124 110V92C124 62 146 50 172 50H220"></path><path d="M20 78C72 78 72 20 140 20H220" stroke-dasharray="7 6"></path>',
+  'blagoustroistvo':'<path d="M20 84q50-30 100-12t100-20 M20 100q50-24 100-10t100-18 M96 18h54v34H96z"></path><circle cx="50" cy="38" r="17"></circle><circle cx="50" cy="38" r="2"></circle><circle cx="72" cy="58" r="10"></circle><circle cx="182" cy="30" r="14"></circle><circle cx="182" cy="30" r="2"></circle>',
+  'urovni':'<path d="M40 98h150 M40 70h150 M40 42h150 M40 14h150 M66 14v84 M130 14v84 M190 98h16 M190 70h16 M190 42h16 M190 14h16 M206 98l-5-8h10z M206 70l-5-8h10z M206 42l-5-8h10z M206 14l-5-8h10z"></path>',
+  'link-manager':'<path d="M96 40h48v30H96z M96 55H76V25H62 M76 55v30H62 M144 55h20V25h14 M164 55v30h14 M18 14h44v22H18z M18 74h44v22H18z M178 14h44v22h-44z M178 74h44v22h-44z"></path><g fill="#EFEEE9" stroke="none" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle"><text x="40" y="29">SKP</text><text x="40" y="89">DWG</text><text x="200" y="29">DXF</text><text x="200" y="89">IFC</text><text x="120" y="59">BIA</text></g>',
+  'tools':'<path d="M48 84h144v14H48z M62 84v7 M76 84v7 M90 84v7 M104 84v7 M118 84v7 M132 84v7 M146 84v7 M160 84v7 M174 84v7 M120 14v8 M116 28L88 76 M124 28l28 48 M98 58q22 12 44 0"></path><circle cx="120" cy="25" r="4"></circle>',
+  'massing':'<path d="M40 70l30-14 30 14-30 14z M40 70v18l30 14 30-14V70 M70 84v18 M100 30l24-11 24 11-24 11z M100 30v52l24 11 24-11V30 M124 41v52 M154 62l26-12 26 12-26 12z M154 62v24l26 12 26-12V62 M180 74v24"></path>'
+};
+
+(function(){
+const $=(s,r=document)=>r.querySelector(s);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch=matchMedia('(hover: none)').matches;
+const num=i=>String(i+1).padStart(2,'0');
+
+function paint(cv,t,u){
+  const box=cv.getBoundingClientRect(); if(!box.width) return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=Math.round(box.width*dpr), h=Math.round(box.height*dpr);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  const k=Math.min(w/PW,h/PH), ctx=cv.getContext('2d'); g=ctx;
+  ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.fillStyle=BG; ctx.fillRect(0,0,w,h);
+  ctx.setTransform(k,0,0,k,(w-PW*k)/2,(h-PH*k)/2);
+  ctx.save(); ctx.beginPath(); ctx.rect(0,0,PW,PH); ctx.clip(); t.draw(u); ctx.restore();
+}
+function play(cv,t){
+  let start=null, raf=0;
+  if(calm){ paint(cv,t,t.d); return ()=>{}; }
+  const step=now=>{ if(start===null) start=now; const u=((now-start)/1000)%(t.d+1.8); paint(cv,t,Math.min(u,t.d)); raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step);
+  return ()=>cancelAnimationFrame(raf);
+}
+
+/* ---- список ---- */
+const grid=$('#grid');
+grid.innerHTML=TOOLS.map((t,i)=>`<a class="card" href="#${t.id}" data-i="${i}">
+  <div class="thumb"><svg viewBox="0 0 240 110" fill="none" stroke="#EFEEE9" stroke-opacity=".75" aria-hidden="true">${ICONS[t.id]}</svg><canvas aria-hidden="true"></canvas></div>
+  <div class="mono">${num(i)}</div><h3>${t.name}</h3><p>${t.short}</p><span class="more">Подробнее →</span></a>`).join('');
+const stops=new Map();
+function start(card){ if(stops.has(card)) return; stops.set(card,play($('canvas',card),TOOLS[card.dataset.i])); }
+function stop(card){ const s=stops.get(card); if(s){s();stops.delete(card);} }
+const cards=[...grid.children];
+cards.forEach(c=>{
+  c.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch') start(c);});
+  c.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch') stop(c);});
+  c.addEventListener('focus',()=>start(c)); c.addEventListener('blur',()=>stop(c));
+});
+if(touch && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const on=e.intersectionRatio>0.75; e.target.classList.toggle('live',on); on?start(e.target):stop(e.target);
+  }),{threshold:[0,0.75,0.9]});
+  cards.forEach(c=>io.observe(c));
+}
+
+/* ---- страница инструмента ---- */
+const list=$('#list'), page=$('#tool'), hero=$('#hero');
+let stopBig=null, listScroll=0;
+function render(t,i){
+  const prev=TOOLS[(i+TOOLS.length-1)%TOOLS.length], next=TOOLS[(i+1)%TOOLS.length];
+  const media=t.video
+    ? `<div class="screen"><video src="${t.video}" poster="${t.poster}" controls playsinline preload="metadata"></video></div>
+       <div class="cap mono"><span>Ролик из SketchUp, со звуком</span><span>около минуты</span></div>`
+    : `<div class="screen anim"><canvas id="big" role="img" aria-label="Схема работы: ${t.name}"></canvas></div>
+       <div class="cap mono"><span>Схема работы</span><span>Ролик из SketchUp ещё не снят</span></div>`;
+  page.innerHTML=`
+  <a class="btn back" href="#top">← Все инструменты</a>
+  <div class="mono">${num(i)} / ${TOOLS.length}</div>
+  <h1 style="margin-top:12px">${t.name}</h1>
+  <p class="lead">${t.lead}</p>
+  ${media}
+  <div style="height:clamp(40px,5vw,72px)"></div>
+  ${t.steps.length?`<section class="block"><h2>Как работает</h2><ol class="steps">${t.steps.map((s,k)=>`<li><b class="mono">Шаг ${k+1}</b>${s}</li>`).join('')}</ol></section>`:''}
+  ${t.groups.length?`<section class="block"><h2>Возможности</h2><div class="cols">${t.groups.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>${t.note?`<p class="note">${t.note}</p>`:''}</section>`:''}
+  ${t.manual?`<section class="block"><h2>Вместо ручной работы</h2><p class="big">${t.manual}</p></section>`:''}
+  ${t.soon?`<p class="note" style="margin:0 0 40px">${t.soon}</p>`:''}
+  <section class="block facts">
+    <div>${t.platform?`<div class="mono">Программа</div><p style="margin-top:8px">${t.platform}</p>`:''}</div>
+    <a class="btn solid" href="mailto:bia.bezhenar@ya.ru?subject=${encodeURIComponent(t.name)}">Получить доступ →</a>
+  </section>
+  <nav class="pn" aria-label="Соседние инструменты"><a class="btn" href="#${prev.id}">← ${prev.name}</a><a class="btn" href="#${next.id}">${next.name} →</a></nav>`;
+}
+function route(){
+  const id=location.hash.slice(1), i=TOOLS.findIndex(t=>t.id===id);
+  if(stopBig){stopBig();stopBig=null;}
+  cards.forEach(stop);
+  if(i<0){
+    page.hidden=true; page.innerHTML=''; list.hidden=false; document.title='BIA — инструменты для SketchUp';
+    window.scrollTo(0,listScroll); hero.play().catch(()=>{});
+    return;
+  }
+  if(!list.hidden) listScroll=window.scrollY;
+  hero.pause(); list.hidden=true; page.hidden=false; render(TOOLS[i],i);
+  document.title=TOOLS[i].name+' — BIA';
+  window.scrollTo(0,0);
+  const big=$('#big'); if(big) stopBig=play(big,TOOLS[i]);
+}
+const sample='АБВабвABCabc0123 →±';
+Promise.all(['300 20px Onest','400 20px Onest','500 20px Onest','400 20px "JetBrains Mono"','500 20px Caveat'].map(f=>document.fonts.load(f,sample))).catch(()=>{}).then(()=>{
+  window.addEventListener('hashchange',route); route();
+});
+})();
+</script>
+</body>
+</html>
